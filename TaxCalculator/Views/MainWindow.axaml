@@ -1,0 +1,205 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:TaxCalculator.ViewModels"
+		xmlns:cv="using:TaxCalculator.ViewModels.Converters"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d" d:DesignWidth="1080" d:DesignHeight="720"
+		x:Class="TaxCalculator.Views.MainWindow"
+		x:DataType="vm:MainWindowViewModel"
+		Icon="/Assets/tax-calc-logo.ico"
+		Title="Income Tax Calculator" Height="720" Width="1080">
+
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+		to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<Window.Styles>
+		<Style Selector="Border.Card">
+			<Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="BoxShadow" Value="{DynamicResource CardShadow}"/>
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Background" Duration="0:0:0.2"/>
+				</Transitions>
+			</Setter>
+		</Style>
+
+		<Style Selector="TextBlock.H1">
+			<Setter Property="FontSize" Value="24"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+		</Style>
+
+		<Style Selector="TabItem">
+			<Setter Property="FontSize" Value="15"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+			<Setter Property="Padding" Value="15,10"/>
+			<Setter Property="Margin" Value="0,0,10,0"/>
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderThickness" Value="0,0,0,3"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Name="PART_LayoutRoot"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							Background="{TemplateBinding Background}"
+							Padding="{TemplateBinding Padding}">
+						<ContentPresenter Name="PART_ContentPresenter"
+										  ContentTemplate="{TemplateBinding HeaderTemplate}"
+										  Content="{TemplateBinding Header}"
+										  HorizontalAlignment="Center"
+										  VerticalAlignment="Center"/>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+
+		<Style Selector="TabItem:selected">
+			<Setter Property="Foreground" Value="#6F3485"/>
+			<Setter Property="BorderBrush" Value="#6F3485"/>
+		</Style>
+		<Style Selector="TabItem:pointerover">
+			<Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+		</Style>
+
+		<Style Selector="TextBlock.Label">
+			<Setter Property="FontSize" Value="12"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+			<Setter Property="Opacity" Value="0.8"/>
+		</Style>
+	</Window.Styles>
+
+	<Grid Margin="30">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<StackPanel Grid.Row="0" Margin="0,0,0,20">
+			<TextBlock Classes="H1" Text="Income Tax Calculator"/>
+			<TextBlock Text="Find out how much your salary is after tax" FontSize="14" Foreground="{DynamicResource TextSecondary}"/>
+		</StackPanel>
+
+		<Border Grid.Row="1" Classes="Card" Padding="20" Margin="0,0,0,20">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="1.2*"/>
+					<ColumnDefinition Width="1.2*"/>
+					<ColumnDefinition Width="1.5*"/>
+					<ColumnDefinition Width="Auto"/>
+				</Grid.ColumnDefinitions>
+
+				<StackPanel Grid.Column="0" Margin="0,0,10,0">
+					<TextBlock Classes="Label" Text="Gross income"/>
+					<TextBox Text="{Binding GrossIncome}" Margin="0,5,0,0"/>
+				</StackPanel>
+
+				<StackPanel Grid.Column="1" Margin="10,0">
+					<TextBlock Classes="Label" Text="Per"/>
+					<ComboBox ItemsSource="{Binding Frequencies}"
+							  SelectedItem="{Binding SelectedFrequency}"
+							  HorizontalAlignment="Stretch" Margin="0,5,0,0"/>
+				</StackPanel>
+
+				<StackPanel Grid.Column="2" Margin="10,0">
+					<TextBlock Classes="Label" Text="Where do you work?"/>
+					<ComboBox ItemsSource="{Binding Countries}"
+							  SelectedItem="{Binding SelectedCountry}"
+							  HorizontalAlignment="Stretch" Margin="0,5,0,0"/>
+				</StackPanel>
+
+				<StackPanel Grid.Column="3" Margin="10,0">
+					<TextBlock Classes="Label" Text="Region"/>
+					<ComboBox ItemsSource="{Binding Regions}"
+							  SelectedItem="{Binding SelectedRegion}"
+							  IsEnabled="{Binding IsRegionEnabled}"
+							  HorizontalAlignment="Stretch" Margin="0,5,0,0"/>
+				</StackPanel>
+
+				<Button Grid.Column="4" Command="{Binding CalculateCommand}"
+						Content="Calculate" Background="#E04F43" Foreground="White"
+						CornerRadius="20" FontWeight="Bold" Padding="30,10"
+						VerticalAlignment="Bottom"/>
+			</Grid>
+		</Border>
+
+		<Border Grid.Row="2" Classes="Card" Padding="30">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="1.5*"/>
+					<ColumnDefinition Width="*"/>
+				</Grid.ColumnDefinitions>
+
+				<StackPanel Grid.Column="0" Margin="0,0,30,0">
+
+					<TabControl Classes="ResultsTabs"
+								ItemsSource="{Binding Frequencies}"
+								SelectedItem="{Binding ViewFrequency}"
+								Margin="0,0,0,20">
+						<TabControl.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding}"/>
+						</DataTemplate>
+						</TabControl.ItemTemplate>
+					</TabControl>
+
+					<ItemsControl ItemsSource="{Binding DisplayedDeductions}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Grid Margin="0,8">
+									<TextBlock Text="{Binding Name}" HorizontalAlignment="Left"
+											   Foreground="{Binding Name, Converter={x:Static cv:NameColorConverter.Instance}}"
+											   FontWeight="{Binding Name, Converter={x:Static cv:NameWeightConverter.Instance}}"/>
+									<TextBlock Text="{Binding Amount, StringFormat={}{0:C0}}"
+											   HorizontalAlignment="Right" FontWeight="SemiBold"
+											   Foreground="{DynamicResource TextPrimary}"/>
+								</Grid>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+
+					<Separator Margin="0,20" Height="1" Background="{DynamicResource TextSecondary}" Opacity="0.2"/>
+
+					<Grid>
+						<TextBlock Text="Net pay" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+						<TextBlock Text="{Binding NetPayDisplay}" FontSize="20" FontWeight="Bold" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimary}"/>
+					</Grid>
+				</StackPanel>
+
+				<StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+					<Grid Width="180" Height="180">
+						<Arc Width="180" Height="180" StartAngle="0" SweepAngle="360"
+							 Stroke="{DynamicResource TextSecondary}" Opacity="0.2"
+							 StrokeThickness="20" StrokeLineCap="Round"/>
+
+						<Arc Classes="GraphProgress"
+							 SweepAngle="{Binding TaxSweepAngle}">
+							<Arc.Transitions>
+								<Transitions>
+									<DoubleTransition Property="SweepAngle" Duration="0:0:1.0" Easing="CubicEaseOut"/>
+								</Transitions>
+							</Arc.Transitions>
+						</Arc>
+
+						<StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+							<TextBlock Text="{Binding TaxRateDisplay}" HorizontalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+							<TextBlock Text="Total tax" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+						</StackPanel>
+					</Grid>
+
+					<TextBlock Text="Net Pay" HorizontalAlignment="Center" Margin="0,20,0,5" Foreground="{DynamicResource TextSecondary}"/>
+					<TextBlock Text="{Binding NetPayDisplay}" HorizontalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="#3B82F6"/>
+				</StackPanel>
+			</Grid>
+		</Border>
+	</Grid>
+</Window>

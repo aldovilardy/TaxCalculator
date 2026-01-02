@@ -1,0 +1,48 @@
+<Application xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 x:Class="TaxCalculator.App"
+			 xmlns:local="using:TaxCalculator"
+			 RequestedThemeVariant="Default">
+	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+	<Application.DataTemplates>
+		<local:ViewLocator/>
+	</Application.DataTemplates>
+
+	<Application.Styles>
+		<FluentTheme />
+		<Style Selector="Arc.GraphProgress">
+			<Setter Property="Stroke" Value="#6F3485"/>
+			<Setter Property="StrokeThickness" Value="20"/>
+			<Setter Property="StrokeLineCap" Value="Round"/>
+			<Setter Property="Width" Value="180"/>
+			<Setter Property="Height" Value="180"/>
+			<Setter Property="StartAngle" Value="270"/>
+		</Style>
+	</Application.Styles>
+
+	<Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="PageBackground" Color="#F4F5F9"/>
+                    <SolidColorBrush x:Key="CardBackground" Color="White"/>
+                    <SolidColorBrush x:Key="TextPrimary" Color="#2C2C2C"/>
+                    <SolidColorBrush x:Key="TextSecondary" Color="#777777"/>
+                    <BoxShadows x:Key="CardShadow">0 4 10 0 #15000000</BoxShadows>
+                </ResourceDictionary>
+                
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="PageBackground" Color="#1E1E1E"/>
+                    <SolidColorBrush x:Key="CardBackground" Color="#2D2D30"/>
+                    <SolidColorBrush x:Key="TextPrimary" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="TextSecondary" Color="#AAAAAA"/>
+                    <BoxShadows x:Key="CardShadow">0 4 10 0 #50000000</BoxShadows>
+                </ResourceDictionary>
+                
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+</Application>
