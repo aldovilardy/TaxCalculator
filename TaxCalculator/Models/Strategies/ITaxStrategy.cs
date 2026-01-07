@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace TaxCalculator.Models;
+namespace TaxCalculator.Models.Strategies;
 
 /// <summary>
 /// Defines a strategy pattern for calculating taxes based on region.
@@ -19,5 +19,5 @@ public interface ITaxStrategy
     /// Gets the list of supported regions for tax calculation.
     /// </summary>
     /// <returns>A list of strings representing the supported regions.</returns>
-    List<string> GetRegions();
+    IReadOnlyList<string> GetRegions();
 }

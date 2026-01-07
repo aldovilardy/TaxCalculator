@@ -4,6 +4,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using TaxCalculator.Models;
+using TaxCalculator.Models.Strategies;
 
 namespace TaxCalculator.ViewModels;
 
@@ -161,7 +162,7 @@ public partial class MainWindowViewModel : ObservableObject
     {
         Regions.Clear();
         ITaxStrategy strategy = GetStrategy(_selectedCountry);
-        strategy.GetRegions().ForEach(Regions.Add);
+        strategy.GetRegions().ToList().ForEach(Regions.Add);
         SelectedRegion = Regions.FirstOrDefault();
         IsRegionEnabled = _selectedCountry != "Colombia";
     }
