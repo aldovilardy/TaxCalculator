@@ -3,6 +3,9 @@
 A simple and intuitive income tax calculator built using the MVVM pattern and WPF style with AvaloniaUI.
 This application provides a quick way to estimate your net pay after taxes, supporting multiple countries and income frequencies.
 
+<img width="1082" height="752" alt="Windows image" src="https://github.com/user-attachments/assets/6a9d0580-6b86-4a9a-8ff9-234025f26c8f" />
+<img width="1093" height="752" alt="Linux image" src="https://github.com/user-attachments/assets/a0b63a35-0767-4572-b469-d327061b956a" />
+
 ## Features
 
 - **Multi-Country Support:** Calculate taxes for the USA, Canada, and Colombia.
